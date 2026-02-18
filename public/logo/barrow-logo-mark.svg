@@ -1,0 +1,9 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Barrow Engineering Mark</title>
+  <desc id="desc">Steel frame inspired emblem for Barrow Engineering.</desc>
+  <rect width="160" height="160" rx="22" fill="#1F2933"/>
+  <path d="M32 122L80 36L128 122" stroke="#D89B2B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 108H118" stroke="#E5E7EB" stroke-width="8" stroke-linecap="round"/>
+  <path d="M56 82H104" stroke="#2F4F6F" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="80" cy="128" r="6" fill="#D89B2B"/>
+</svg>

@@ -1,26 +1,212 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-charcoal: #1f2933;
+  --color-steel: #2f4f6f;
+  --color-amber: #d89b2b;
+  --color-concrete: #e5e7eb;
+  --color-paper: #ffffff;
+  --color-ink: #111827;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --font-heading: var(--font-barlow);
+  --font-body: var(--font-source-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+  background-image:
+    linear-gradient(to right, rgba(31, 41, 51, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 41, 51, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  min-height: 72vh;
+}
+
+.section-block {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.surface-panel {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(249, 250, 251, 0.98));
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-primary-on-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.68rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition-property: transform, box-shadow, background-color, border-color, color;
+  transition-duration: 220ms;
+  transition-timing-function: ease;
+}
+
+.btn-primary {
+  background: var(--color-charcoal);
+  color: white;
+  box-shadow: 0 8px 24px -14px rgba(17, 24, 39, 0.95);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -18px rgba(17, 24, 39, 0.95);
+}
+
+.btn-secondary {
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #0f172a;
+}
+
+.btn-secondary:hover {
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.btn-primary-on-dark {
+  background: var(--color-amber);
+  color: #111827;
+}
+
+.btn-primary-on-dark:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -16px rgba(216, 155, 43, 0.65);
+}
+
+.card-hover {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: #cbd5e1;
+  box-shadow: 0 18px 32px -24px rgba(15, 23, 42, 0.38);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.form-label {
+  margin-bottom: 0.34rem;
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.form-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #cbd5e1;
+  background: white;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  color: #111827;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #64748b;
+  box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.15);
+}
+
+.form-error {
+  margin-top: 0.3rem;
+  display: block;
+  font-size: 0.78rem;
+  color: #be123c;
+}
+
+.hero-enter {
+  animation: hero-fade-up 560ms ease both;
+}
+
+.hero-enter-delay {
+  animation: hero-fade-up 680ms ease 120ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: hero-fade-up 680ms ease 220ms both;
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+  }
 }

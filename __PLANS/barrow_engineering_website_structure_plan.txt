@@ -1,0 +1,937 @@
+USER REQUEST TO INCLUDE (verbatim)
+okay there is a txt file with a prompt from our client in the __PLANS folder.
+
+Please use next.js and tailwind to build this site. Create a clean modern, conversion focused/driven website for the client "Barrow Engineering" we also don't have a logo so generate an appropriate svg logo for now to be used across the site.
+
+Be sure to use components as much as possible to avoid having to fix issues in multiple places in the future.
+
+Also be sure to add a few subtle, professional animations to the site aswell.
+
+Colors have not been defined by the client so please use construction type colors with a mostly white background, add detail to the background as you see fit to break up the white background . don't overuse gradients. be sure this doesn't feel AI generated.
+
+================================================================
+CLIENT BRIEF CONTEXT (from __PLANS/websitePromptSean.txt)
+- Company: Barrow Engineering (Carlow-based steel fabrication + structural engineering).
+- Core offer: design, fabricate, install galvanized and powder-coated steel sheds/structures.
+- Main sectors: residential, agricultural, industrial/commercial.
+- Brand direction: industrial, reliable, precision-built, Irish-made, clean modern no-nonsense.
+- Suggested line: "Engineered for Strength. Built to Last."
+- Key proof points to surface: weather resistance, corrosion protection, custom sizing/specs, professional installation.
+- Must support quote requests with project size, location, timeline, phone, email.
+
+================================================================
+COMPETITOR / ADJACENT SITE RESEARCH (checked Feb 18, 2026)
+
+1) Morton Buildings
+URL: https://mortonbuildings.com/
+What works:
+- Clear segmentation by use case (farm, commercial, garage, equestrian) helps self-selection.
+- Strong CTA placement across page (Get Started, See Projects, 3D Studio).
+- Repeats durable value proposition consistently.
+What does not work:
+- Navigation is very dense; too many options create cognitive load.
+- Promotional banner can compete with core conversion goal.
+
+2) General Steel
+URL: https://gensteel.com/
+What works:
+- "Price your building" funnel is conversion-first and specific.
+- Heavy social proof (case studies, testimonials, recognizable brands).
+- Clear next actions for visitors at different readiness levels.
+What does not work:
+- Homepage is long and busy; many competing sections before primary contact intent is captured.
+- Multiple CTA variants can dilute the single desired action.
+
+3) Mueller Inc.
+URL: https://www.muellerinc.com/
+What works:
+- Useful practical tools (3D tool, color selector, downloads) support research-heavy buyers.
+- Broad product categorization for discovery.
+What does not work:
+- Mega menu complexity is high.
+- Information architecture feels product-catalog first, not lead-first.
+
+4) Fox Bros Engineering (Ireland)
+URL: https://foxbrosengineering.com/
+What works:
+- Strong local trust markers (years in business, regional coverage).
+- Straightforward service language for farm/industrial buyers.
+What does not work:
+- Repetitive menu blocks and limited visual hierarchy hurt usability.
+- Not enough structured conversion scaffolding (few staged CTAs).
+
+5) Brennan Fabrications (Ireland)
+URL: https://www.brennanfabrications.com/services/
+What works:
+- Certification and long experience are clear trust drivers.
+- Services are relevant to agricultural/commercial audiences.
+What does not work:
+- Repeated content blocks and duplicated sections reduce perceived polish.
+- Generic "Learn More" links without strong conversion path.
+
+6) Steeltech Sheds (Ireland)
+URL: https://www.steeltechsheds.ie/
+What works:
+- Benefit highlights are visible (guarantee, maintenance, CE mark).
+- Strong proof via large physical footprint / many locations.
+What does not work:
+- Very crowded homepage and heavy promotional clutter.
+- Too many utility/location details before primary project qualification.
+
+7) Mount Fabrications (NI/ROI)
+URL: https://www.mountfabrications.com/
+What works:
+- Clear capability list and direct contact details.
+- Mentions CE certification and customization options.
+What does not work:
+- Long text blocks with weak scannability.
+- Contact intent is present but not guided through a clear quote funnel.
+
+8) FerroFab (Ireland)
+URL: https://www.ferrofab.ie/
+What works:
+- Simple, direct messaging and clear service buckets.
+What does not work:
+- Minimal differentiation, limited conversion UX, and low visual polish.
+- Lacks strong project proof flow.
+
+================================================================
+WHAT TO COPY VS WHAT TO AVOID
+
+Copy:
+- Simple audience paths (Residential, Agricultural, Industrial).
+- Immediate trust evidence (years, certifications, project count, area served).
+- Sticky quote CTA and a short quote form above the fold or early on page.
+- Real project photography and concise project cards with measurable specs.
+
+Avoid:
+- Overloaded mega menus.
+- Repeated generic "Learn More" CTAs.
+- Walls of text without data points.
+- Homepage sections that do not move user toward quote/contact.
+
+================================================================
+RECOMMENDED SITE MAP (MVP + conversion-focused)
+
+1) / (Home)
+2) /services (All Services)
+3) /services/[slug] (Service detail template used for each core service)
+4) /projects (Project gallery + case highlights)
+5) /about (Company, process, quality, service area)
+6) /contact (Request a Quote)
+7) /privacy (basic policy page)
+
+Optional after launch:
+8) /faq
+9) /areas-we-serve
+
+================================================================
+PAGE STRUCTURE OUTPUT (each page + section order)
+
+PAGE: /
+Goal: Capture qualified leads fast while building technical trust.
+Sections:
+1. Site Header (component: SiteHeader)
+- Left: temporary Barrow Engineering SVG logo.
+- Nav: Services, Projects, About, Contact.
+- Persistent CTA: Request a Quote.
+
+2. Hero (component: HeroSplit)
+- H1: Engineered for Strength. Built to Last.
+- Supporting copy focused on galvanized + powder-coated steel structures.
+- Primary CTA: Request a Quote.
+- Secondary CTA: View Projects.
+- Right side: hero image/video placeholder with subtle parallax.
+
+3. Trust Bar (component: TrustMetricsStrip)
+- Items: Years Experience, CE/Standards Compliance, Counties Served, Project Types.
+
+4. Service Pillars (component: ServiceCardGrid)
+- 5 cards: Garden/Residential, Agricultural, Industrial/Commercial, Custom Fabrication, Coating/Protection.
+- Each card: short benefit + link to detail page.
+
+5. Why Choose Us (component: ValuePropsWithIcons)
+- Structural integrity, corrosion resistance, weather durability, custom engineering, installation.
+
+6. Featured Projects (component: ProjectPreviewGrid)
+- 3-6 projects, each with type, location, and brief outcome.
+- CTA: View All Projects.
+
+7. Process (component: ThreeStepProcess)
+- Step 1 Consultation, Step 2 Engineering + Fabrication, Step 3 Install + Handover.
+
+8. Testimonials / Social Proof (component: TestimonialSlider)
+- 3-5 short quotes + optional star rating / business logos.
+
+9. Quick Quote CTA Band (component: CTASection)
+- High-contrast section with short copy + button to /contact.
+
+10. Footer (component: SiteFooter)
+- Contact details, service area, links, legal.
+
+
+PAGE: /services
+Goal: Help users quickly find the right service and request quote.
+Sections:
+1. Internal Hero (component: PageHero)
+- Headline: Steel Building & Fabrication Services.
+
+2. Service Overview Grid (component: ServiceCardGrid)
+- Same reusable card component as home.
+
+3. Comparison Matrix (component: ServiceComparisonTable)
+- Columns: Best for, Span/size range, finish options, install timeline.
+
+4. FAQ Preview (component: FAQAccordion)
+- Common pre-quote questions.
+
+5. Bottom CTA (component: CTASection)
+- Request a Quote.
+
+
+PAGE TEMPLATE: /services/[slug]
+Goal: Rank for specific service intent and convert.
+Sections:
+1. Service Hero (component: ServiceHero)
+- Service-specific headline + CTA.
+
+2. Key Benefits (component: BulletFeatureList)
+- Performance, lifespan, maintenance, customization.
+
+3. Technical Options (component: SpecOptionsGrid)
+- Galvanized/powder-coat, cladding, access points, dimensions.
+
+4. Related Projects (component: RelatedProjects)
+- Filtered by service type.
+
+5. Service Area + Lead Time (component: ServiceAreaInfo)
+
+6. Mini Quote Form (component: InlineQuoteForm)
+- Name, phone, email, location, intended use.
+
+Core slugs to launch:
+- garden-residential-sheds
+- agricultural-farm-buildings
+- industrial-commercial-units
+- custom-steel-fabrication
+- galvanized-powder-coated-structures
+
+
+PAGE: /projects
+Goal: Prove execution quality and drive quote requests.
+Sections:
+1. Projects Hero (component: PageHero)
+
+2. Filter Controls (component: ProjectFilters)
+- By type: Residential / Agricultural / Industrial.
+
+3. Project Grid (component: ProjectCardGrid)
+- Card fields: title, location, category, short result.
+
+4. Case Study Highlights (component: CaseStudyRows)
+- 2-3 deeper examples with challenge -> solution -> outcome.
+
+5. CTA (component: CTASection)
+- Start Your Project.
+
+
+PAGE: /about
+Goal: Build confidence in team/process/standards.
+Sections:
+1. About Hero (component: PageHero)
+
+2. Company Story (component: SplitContentSection)
+- Carlow roots, team background.
+
+3. Quality + Compliance (component: CertificationStrip)
+- EN/CE and execution quality statements.
+
+4. How We Work (component: TimelineProcess)
+- Consultation, design, fabrication, install.
+
+5. Coverage Map / Area List (component: ServiceAreaSection)
+- Carlow + surrounding counties.
+
+6. Final CTA (component: CTASection)
+
+
+PAGE: /contact
+Goal: Maximize qualified quote submissions.
+Sections:
+1. Contact Hero (component: PageHero)
+- Headline: Request a Quote.
+
+2. Main Quote Form (component: QuoteForm)
+Required fields:
+- Name
+- Phone
+- Email
+- Project type (dropdown)
+- Project size (approx)
+- Site location
+- Target timeline
+- Message / requirements
+
+3. Contact Alternatives (component: ContactMethods)
+- Call now, email, business hours.
+
+4. Service Area + response expectation (component: ResponsePromise)
+- Example: "We respond within 1 business day."
+
+5. Map/Location (component: MapEmbed or static map block)
+
+================================================================
+REUSABLE COMPONENT SYSTEM (for Next.js + Tailwind build)
+
+Layout:
+- SiteHeader
+- MobileNav
+- SiteFooter
+- PageHero
+- SectionContainer
+- CTASection
+
+Content:
+- ServiceCard
+- ServiceCardGrid
+- ProjectCard
+- ProjectCardGrid
+- TestimonialCard
+- FAQAccordion
+- TrustMetricItem
+- ProcessStep
+
+Forms:
+- QuoteForm
+- InlineQuoteForm
+- FormField components (Input, Select, Textarea, SubmitButton)
+
+Brand:
+- LogoMark (SVG)
+- BrandWordmark (SVG text lockup)
+
+Utility:
+- RevealOnScroll
+- SectionDivider
+- BackgroundTextureLayer
+
+================================================================
+LOGO DIRECTION FOR TEMP SVG (to build in implementation phase)
+
+Concept:
+- Monoline steel frame icon + "Barrow Engineering" wordmark.
+- Motif: angular beam/frame geometry (suggesting structural truss).
+- Works in dark-on-light and light-on-dark versions.
+
+Deliverables:
+- public/logo/barrow-logo-horizontal.svg
+- public/logo/barrow-logo-mark.svg
+- Optional favicon version from mark.
+
+================================================================
+VISUAL STYLE DIRECTION (construction palette, mostly white)
+
+Primary colors:
+- Charcoal: #1F2933
+- Steel Blue: #2F4F6F
+- Safety Amber accent: #D89B2B
+- Concrete Gray: #E5E7EB
+- White: #FFFFFF
+
+Background treatment:
+- Mostly white base.
+- Use subtle grid/noise or faint diagonal line texture in select sections.
+- Occasional restrained gradient only in hero/CTA overlays.
+
+Typography direction:
+- Bold, technical sans-serif for headings.
+- Clean sans-serif for body copy.
+
+================================================================
+SUBTLE PROFESSIONAL ANIMATION PLAN
+
+1. Hero entrance:
+- Headline/copy/CTA fade-up stagger (200-500ms).
+
+2. On-scroll reveal:
+- Service cards and project cards fade-up with small translateY.
+
+3. Hover micro-interactions:
+- Cards lift by 2-4px, shadow increase, icon nudge.
+
+4. Sticky header behavior:
+- Smooth background/blur transition on scroll.
+
+5. CTA emphasis:
+- Gentle pulse/glow on primary button only on first viewport entry.
+
+Rules:
+- Keep durations 180-450ms.
+- Use easing that feels mechanical/precise, not bouncy.
+- Respect prefers-reduced-motion.
+
+================================================================
+CONVERSION RULES FOR THE BUILD AGENT
+
+- Every page should include a clear CTA to /contact.
+- Keep forms short; ask only what is needed to qualify leads.
+- Use concrete proof (numbers, certifications, locations, project outcomes).
+- Avoid placeholder fluff copy and generic stock-style language.
+- Keep navigation simple and consistent.
+- Mobile-first performance and readability are mandatory.
+
+================================================================
+SEO / CONTENT NOTES
+
+Primary keyword cluster:
+- steel sheds ireland
+- carlow steel fabrication
+- galvanized sheds
+- powder-coated steel structures
+- farm sheds ireland
+- industrial steel buildings
+
+On-page essentials:
+- One focused H1 per page.
+- Internal links between service pages and project examples.
+- Local SEO signals (Carlow + surrounding counties) in footer and contact page.
+
+================================================================
+IMPLEMENTATION HANDOFF SUMMARY
+
+Build objective:
+- A clean, modern, conversion-focused Barrow Engineering site in Next.js + Tailwind.
+- Componentized architecture for easy maintenance.
+- Temporary SVG logo included.
+- Subtle professional animations.
+- Mostly white construction-themed visual system with restrained accents.
+- Structure above should be implemented page-by-page in listed order.
+
+================================================================
+KEYWORD RESEARCH + META TAG IMPLEMENTATION ADDENDUM (researched Feb 18, 2026)
+
+Research context used:
+- Client brief intent + target sectors (residential, agricultural, industrial).
+- Live phrasing on Irish and adjacent competitors (steel sheds, fabrication, farm buildings).
+- Local-intent query patterns using Ireland + county modifiers.
+
+IMPORTANT:
+- Validate search volume and difficulty in Google Search Console + Google Keyword Planner after launch.
+- Keep copy natural; do not force exact-match keywords into every heading.
+
+================================================================
+MASTER KEYWORD POOL (priority order)
+
+Tier 1 (core commercial intent):
+- steel sheds ireland
+- farm sheds ireland
+- agricultural steel buildings ireland
+- industrial steel buildings ireland
+- steel fabrication carlow
+- custom steel fabrication ireland
+
+Tier 2 (solution/detail intent):
+- galvanized steel sheds ireland
+- powder coated steel structures ireland
+- steel frame buildings ireland
+- commercial steel units ireland
+- workshop steel sheds ireland
+- structural steel fabrication ireland
+
+Tier 3 (local modifiers to combine with core terms):
+- carlow
+- kilkenny
+- laois
+- kildare
+- wicklow
+- wexford
+- tipperary
+
+Support terms for trust/quality copy:
+- engineered steel structures
+- corrosion protection
+- weather-resistant steel buildings
+- steel design fabrication and installation
+
+================================================================
+PAGE + SECTION KEYWORD BREAKDOWN
+
+PAGE: /
+Primary keyword:
+- steel sheds ireland
+
+Secondary keywords:
+- steel fabrication carlow
+- galvanized steel structures
+- farm sheds ireland
+- industrial steel buildings ireland
+
+Section targeting:
+1. Hero
+- engineered steel structures ireland
+- steel sheds ireland
+- steel fabrication carlow
+
+2. Trust metrics strip
+- irish steel fabrication
+- professional steel installation
+
+3. Service pillars
+- residential steel sheds
+- agricultural steel buildings ireland
+- industrial steel units ireland
+- custom steel fabrication ireland
+- powder coated steel structures
+
+4. Why choose us
+- corrosion-resistant steel frames
+- weather-resistant steel buildings ireland
+
+5. Featured projects
+- steel shed projects ireland
+- farm building projects ireland
+
+6. Quick quote CTA
+- request steel shed quote ireland
+
+Meta tags for /:
+- title: Barrow Engineering | Steel Sheds & Fabrication in Carlow, Ireland
+- meta description: Barrow Engineering designs, fabricates and installs galvanized and powder-coated steel sheds and structures across Carlow and surrounding counties.
+- og:title: Steel Sheds & Structural Fabrication | Barrow Engineering
+- og:description: Engineered steel structures for residential, agricultural and industrial projects in Ireland.
+- canonical: https://www.barrowengineering.ie/
+
+
+PAGE: /services
+Primary keyword:
+- steel fabrication services ireland
+
+Secondary keywords:
+- steel building services carlow
+- agricultural and industrial steel structures
+- custom steel fabrication
+
+Section targeting:
+1. Services hero
+- steel fabrication services ireland
+
+2. Service card grid
+- garden and residential steel sheds
+- agricultural farm buildings
+- industrial commercial steel units
+- custom steel fabrication ireland
+- galvanized and powder-coated steel structures
+
+3. Comparison matrix
+- steel building options ireland
+- galvanized vs powder-coated steel
+
+4. FAQ preview
+- steel shed planning and lead times ireland
+
+5. Bottom CTA
+- get steel fabrication quote
+
+Meta tags for /services:
+- title: Steel Fabrication Services | Barrow Engineering Ireland
+- meta description: Explore residential, agricultural and industrial steel fabrication services including galvanized and powder-coated structures.
+- og:title: Steel Fabrication Services in Ireland
+- og:description: Custom steel building services from design to installation.
+- canonical: https://www.barrowengineering.ie/services
+
+
+PAGE TEMPLATE: /services/garden-residential-sheds
+Primary keyword:
+- residential steel sheds ireland
+
+Secondary keywords:
+- garden steel sheds ireland
+- steel garage buildings ireland
+- custom domestic steel sheds
+
+Sections:
+- Hero: residential steel sheds ireland
+- Benefits: low-maintenance steel sheds, weather-resistant garden structures
+- Technical options: shed size options, cladding and doors
+- Related projects: residential shed installs ireland
+- Mini quote form: quote for garden steel shed
+
+Meta tags:
+- title: Garden & Residential Steel Sheds | Barrow Engineering
+- meta description: Custom garden sheds, garages and residential steel structures built for Irish weather.
+- canonical: https://www.barrowengineering.ie/services/garden-residential-sheds
+
+
+PAGE TEMPLATE: /services/agricultural-farm-buildings
+Primary keyword:
+- farm sheds ireland
+
+Secondary keywords:
+- agricultural steel buildings ireland
+- livestock and machinery sheds
+- steel farm units ireland
+
+Sections:
+- Hero: farm sheds ireland
+- Benefits: durable farm steel structures
+- Technical options: span, bay width, ventilation, access
+- Related projects: agricultural building projects ireland
+- Mini quote form: farm shed quote ireland
+
+Meta tags:
+- title: Agricultural & Farm Steel Buildings | Barrow Engineering
+- meta description: Engineered agricultural steel buildings, farm sheds and storage units fabricated and installed across Ireland.
+- canonical: https://www.barrowengineering.ie/services/agricultural-farm-buildings
+
+
+PAGE TEMPLATE: /services/industrial-commercial-units
+Primary keyword:
+- industrial steel buildings ireland
+
+Secondary keywords:
+- commercial steel units ireland
+- steel workshop buildings ireland
+- steel warehouse structures ireland
+
+Sections:
+- Hero: industrial steel buildings ireland
+- Benefits: high-strength commercial frames
+- Technical options: dimensions, loading, access doors
+- Related projects: commercial steel build projects
+- Mini quote form: industrial steel unit quote
+
+Meta tags:
+- title: Industrial & Commercial Steel Units | Barrow Engineering
+- meta description: Industrial and commercial steel buildings engineered for durability, performance and fast installation.
+- canonical: https://www.barrowengineering.ie/services/industrial-commercial-units
+
+
+PAGE TEMPLATE: /services/custom-steel-fabrication
+Primary keyword:
+- custom steel fabrication ireland
+
+Secondary keywords:
+- bespoke steel fabrication carlow
+- structural steel fabrication ireland
+- made-to-spec steel components
+
+Sections:
+- Hero: custom steel fabrication ireland
+- Benefits: engineered-to-spec fabrication
+- Technical options: material grades, finishes, tolerances
+- Related projects: bespoke fabrication examples
+- Mini quote form: custom fabrication quote
+
+Meta tags:
+- title: Custom Steel Fabrication | Barrow Engineering Carlow
+- meta description: Bespoke steel fabrication solutions engineered and manufactured to your exact project requirements.
+- canonical: https://www.barrowengineering.ie/services/custom-steel-fabrication
+
+
+PAGE TEMPLATE: /services/galvanized-powder-coated-structures
+Primary keyword:
+- galvanized and powder coated steel structures
+
+Secondary keywords:
+- corrosion-protected steel buildings ireland
+- galvanized steel sheds ireland
+- powder-coated steel fabrication
+
+Sections:
+- Hero: galvanized and powder-coated steel structures
+- Benefits: corrosion resistance, longer service life
+- Technical options: coating systems and finish choices
+- Related projects: coated steel structure installs
+- Mini quote form: galvanized/powder-coated quote
+
+Meta tags:
+- title: Galvanized & Powder-Coated Steel Structures | Barrow Engineering
+- meta description: Premium corrosion protection with galvanized and powder-coated steel structures built for Irish conditions.
+- canonical: https://www.barrowengineering.ie/services/galvanized-powder-coated-structures
+
+
+PAGE: /projects
+Primary keyword:
+- steel building projects ireland
+
+Secondary keywords:
+- steel shed gallery ireland
+- agricultural steel project examples
+- industrial steel installation projects
+
+Section targeting:
+1. Hero
+- steel building projects ireland
+
+2. Filters
+- residential/agricultural/industrial steel projects
+
+3. Project grid
+- steel shed case examples ireland
+
+4. Case study highlights
+- steel fabrication outcomes, build timelines, project scope
+
+5. CTA
+- start your steel building project
+
+Meta tags for /projects:
+- title: Steel Building Projects & Case Studies | Barrow Engineering
+- meta description: View completed residential, agricultural and industrial steel building projects across Carlow and surrounding counties.
+- og:title: Barrow Engineering Project Gallery
+- og:description: Real steel fabrication and installation work delivered across Ireland.
+- canonical: https://www.barrowengineering.ie/projects
+
+
+PAGE: /about
+Primary keyword:
+- steel fabrication company carlow
+
+Secondary keywords:
+- barrow engineering carlow
+- irish structural steel specialists
+- steel fabrication and installation team
+
+Section targeting:
+1. About hero
+- steel fabrication company carlow
+
+2. Company story
+- local irish engineering team
+
+3. Quality/compliance
+- certified steel fabrication standards
+
+4. Process timeline
+- design fabricate install steel structures
+
+5. Service area
+- steel fabrication carlow kilkenny laois kildare wicklow wexford tipperary
+
+6. CTA
+- contact steel fabrication specialists
+
+Meta tags for /about:
+- title: About Barrow Engineering | Steel Fabrication Experts in Carlow
+- meta description: Learn about Barrow Engineering, a Carlow-based steel fabrication company delivering precision-built structures across Ireland.
+- canonical: https://www.barrowengineering.ie/about
+
+
+PAGE: /contact
+Primary keyword:
+- steel fabrication quote carlow
+
+Secondary keywords:
+- request quote steel shed ireland
+- contact steel building contractor ireland
+- farm shed quote ireland
+
+Section targeting:
+1. Contact hero
+- request steel fabrication quote
+
+2. Quote form
+- steel shed quote ireland
+- farm building quote ireland
+- industrial steel quote ireland
+
+3. Contact methods
+- call steel fabrication company carlow
+
+4. Service area + response promise
+- steel fabrication across carlow and surrounding counties
+
+5. Map/location
+- steel fabrication near carlow
+
+Meta tags for /contact:
+- title: Request a Steel Fabrication Quote | Barrow Engineering
+- meta description: Get a fast quote for residential, agricultural or industrial steel structures. Serving Carlow and surrounding counties.
+- canonical: https://www.barrowengineering.ie/contact
+
+
+PAGE: /privacy
+Primary keyword:
+- privacy policy barrow engineering
+
+Meta tags for /privacy:
+- title: Privacy Policy | Barrow Engineering
+- meta description: Read the Barrow Engineering privacy policy and how we handle contact and project information.
+- canonical: https://www.barrowengineering.ie/privacy
+
+================================================================
+SITEWIDE META TAG + SEO IMPLEMENTATION CHECKLIST (Next.js)
+
+Global defaults (in app layout metadata):
+- metadataBase set to live domain
+- default title template: "%s | Barrow Engineering"
+- description fallback
+- robots: index, follow
+- openGraph defaults (siteName, locale, type=website)
+- twitter card: summary_large_image
+- canonical default per route
+
+Per-page metadata:
+- Unique title and meta description per page
+- Unique canonical URL per page
+- Unique OG title/description + relevant OG image
+- Avoid duplicate metadata between service pages
+
+Structured data (JSON-LD):
+- Organization + LocalBusiness on home/contact
+- Service schema on each service page
+- FAQPage schema where FAQAccordion appears
+- BreadcrumbList schema on internal pages
+- Review schema only if real reviews are available
+
+Image SEO:
+- Descriptive filenames (e.g., agricultural-steel-shed-carlow.webp)
+- Descriptive alt text with context (type + location + use)
+- Use modern formats and lazy loading for non-hero images
+
+Internal link strategy:
+- Link each service page to related projects
+- Link projects back to relevant service page
+- Include keyword-relevant anchor text naturally (avoid repetition)
+
+================================================================
+SECTION-LEVEL META/HEADING RULES FOR BUILD PHASE
+
+Hero sections:
+- One H1 only per page
+- Include primary keyword in H1 or first paragraph naturally
+
+Service and project cards:
+- Use H3/H4 hierarchy consistently
+- Include secondary keywords in card titles and excerpts where natural
+
+CTA sections:
+- Keep one clear conversion phrase (Request a Quote / Start Your Project)
+- Add local signal in supporting line (Carlow + surrounding counties)
+
+Footer:
+- Include business name, address area, phone, email
+- Include service area counties for local relevance
+
+================================================================
+TRACKING + ITERATION PLAN AFTER LAUNCH
+
+Month 1 baseline:
+- Track form submissions and call clicks by page
+- Monitor top landing pages and query impressions in GSC
+
+Month 2 optimization:
+- Expand top-performing service pages with FAQ + internal links
+- Improve low-CTR metadata (title/description tests)
+
+Month 3 content expansion:
+- Add FAQ and Areas We Serve pages based on real query data
+- Publish 2-4 project case studies targeting long-tail local terms
+
+================================================================
+PERSONA REVIEW COMMENTS (Story Flow + Conversion Focus)
+
+CEO COMMENT
+Positive:
+- The narrative moves logically from credibility (hero + trust) to capability (services + projects) to action (quote CTA), which supports buyer confidence.
+- The planned structure presents Barrow Engineering as a serious regional leader rather than a generic fabricator.
+Negative:
+- The story could still feel fragmented if each page reads like separate brochures rather than one buying journey.
+- We need stronger business proof early on (project count, years active, response time commitment) to reduce hesitation before form submission.
+Conversion note:
+- Every primary page should include a clear next step to the quote flow, not just a passive contact link.
+Sign-off: CEO
+
+CTO COMMENT
+Positive:
+- The componentized structure is maintainable and scalable, which reduces long-term content and UX drift.
+- Reusable CTA, cards, and page hero components support consistency in conversion messaging.
+Negative:
+- The conversion system is still under-specified technically; the quote form should be defined as a stateful, multi-step flow with progress persistence.
+- We should formalize event tracking for each step drop-off before build (GA4 or equivalent).
+Conversion note:
+- Implement the quote flow as a multi-page questionnaire with validation at each step and analytics on next/back/submit actions.
+Sign-off: CTO
+
+ENGINEER COMMENT
+Positive:
+- Section order is technically coherent and should be straightforward to implement with reusable page templates.
+- Service-detail templates create a clean path from SEO landing pages to lead capture.
+Negative:
+- Current form fields are listed, but question logic is not; we need conditional steps based on project type.
+- If the quote form is too long on one page, completion rates will drop.
+Conversion note:
+- Build a progressive multi-step form: Project Type -> Size/Use -> Location/Timeline -> Contact Details -> Review/Submit.
+Sign-off: Engineer
+
+RESIDENTIAL CUSTOMER COMMENT
+Positive:
+- The homepage explains what the company does quickly and feels trustworthy.
+- Seeing projects before requesting a quote helps me feel safer contacting the company.
+Negative:
+- Some service language may feel too industrial for home users unless residential examples are visible early.
+- I need reassurance on timeline and budget expectations before starting the form.
+Conversion note:
+- The questionnaire should feel simple and short, with plain-language questions and a visible progress bar.
+Sign-off: Residential Customer
+
+MARKETING DIRECTOR COMMENT
+Positive:
+- The funnel foundation is strong: intent pages, proof content, and repeated conversion opportunities.
+- Keyword-to-page mapping supports discoverability across residential, agricultural, and industrial segments.
+Negative:
+- Story tension is weak without stronger before/after transformation messaging and outcomes.
+- CTA language should be standardized across sections to avoid mixed intent signals.
+Conversion note:
+- Align section-to-section copy so each block answers one buyer question and transitions into the next action: learn -> trust -> request quote.
+Sign-off: Marketing Director
+
+SALES DIRECTOR COMMENT
+Positive:
+- The proposed flow can pre-qualify leads well if the questionnaire captures scope, timeline, and location before sales follow-up.
+- Service segmentation helps route leads to the right conversation quickly.
+Negative:
+- Current plan does not define qualification thresholds (budget range, decision stage, target start date).
+- Without structured form outputs, sales will spend time clarifying basic details.
+Conversion note:
+- Multi-page quote questionnaire must capture: project category, estimated dimensions, site county, target install window, and preferred contact method.
+Sign-off: Sales Director
+
+================================================================
+QUOTE FORM REQUIREMENT UPDATE (MANDATORY)
+
+The Request a Quote experience should be implemented as a multi-page questionnaire, not a single long form.
+
+Recommended step structure:
+1. Project Basics
+- Project type (Residential / Agricultural / Industrial / Custom)
+- Intended use
+
+2. Scope and Specs
+- Approximate size/dimensions
+- Finish preference (Galvanized / Powder-coated / Not sure)
+- Optional file upload (plans/photos)
+
+3. Site and Timeline
+- Site location (county/town)
+- Access/site notes
+- Target timeline/start window
+
+4. Contact and Handover
+- Name
+- Phone
+- Email
+- Preferred contact method
+- Consent checkbox
+
+5. Review and Submit
+- Summary of answers
+- Back/edit controls
+- Final submit confirmation
+
+Conversion UX requirements:
+- Progress indicator visible on all steps.
+- Save state between steps to prevent data loss.
+- Minimal required fields per step.
+- Inline validation with clear error messages.
+- Final thank-you screen with response-time expectation.
